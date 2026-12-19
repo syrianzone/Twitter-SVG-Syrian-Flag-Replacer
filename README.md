@@ -1,6 +1,6 @@
 # Twitter SVG Flag Replacer
 
-A Chrome extension that replaces remote Twitter flag emoji SVGs with local versions. Specifically, it replaces `https://abs-0.twimg.com/emoji/v2/svg/1f1f8-1f1fe.svg` with a local SVG file.
+A Chrome extension that shows the new Syrian flag emoji on Twitter/X.
 
 ## Installation
 
@@ -10,14 +10,19 @@ A Chrome extension that replaces remote Twitter flag emoji SVGs with local versi
 4. Click "Load unpacked" and select the directory containing this extension
 5. The extension should now be installed and active
 
-## Features
+## How it works
 
-- Automatically replaces remote SVG URLs with local versions
-- Works on Twitter and X domains
-- Uses MutationObserver to handle dynamically loaded content
+X draws emojis as text, using an emoji font. `flag.css` puts `syrian-flag.woff2`, a tiny font containing only the Syrian flag, ahead of that font. Other flags are not affected.
 
-## Notes
+Anything that still uses the old `1f1f8-1f1fe` emoji image is pointed to the local SVG instead.
 
-- You need to add icon files to the `images` directory before using this extension
-- This is a basic implementation that only replaces one specific SVG file
-- To expand functionality, add more SVG files and update the content script accordingly
+The extension runs no JavaScript on the page.
+
+## Rebuilding the font
+
+The font is generated from `1f1f8-1f1fe.svg`. After changing the SVG, run:
+
+```sh
+pip install fonttools brotli
+python build-font.py
+```

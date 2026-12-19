@@ -1,0 +1,18 @@
+/* X renders emojis as text: put a font holding only the Syrian flag first. */
+@font-face {
+  font-family: "SyrianFlag";
+  src: url("chrome-extension://__MSG_@@extension_id__/syrian-flag.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: oblique -20deg 20deg;
+  unicode-range: U+1F1F8, U+1F1FE;
+}
+:root {
+  --x-font-emoji-overrides: "SyrianFlag", "XEmojiOverrides" !important;
+}
+/* Places that still use the old emoji images. */
+img[src*="/1f1f8-1f1fe."] {
+  content: url("chrome-extension://__MSG_@@extension_id__/1f1f8-1f1fe.svg") !important;
+}
+[style*="/1f1f8-1f1fe."] {
+  background-image: url("chrome-extension://__MSG_@@extension_id__/1f1f8-1f1fe.svg") !important;
+}

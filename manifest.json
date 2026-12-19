@@ -1,20 +1,18 @@
 {
   "manifest_version": 3,
   "name": "Twitter SVG Syrian Flag Replacer",
-  "version": "1.0",
-  "description": "Replaces remote Twitter flag emoji SVGs with local versions",
-  "icons": {
-    "128": "images/icon128.svg"
-  },
+  "version": "1.1",
+  "description": "Shows the new Syrian flag emoji on Twitter/X",
   "content_scripts": [
     {
       "matches": ["*://*.twitter.com/*", "*://*.x.com/*"],
-      "js": ["content.js"]
+      "css": ["flag.css"],
+      "run_at": "document_start"
     }
   ],
   "web_accessible_resources": [
     {
-      "resources": ["1f1f8-1f1fe.svg"],
+      "resources": ["1f1f8-1f1fe.svg", "syrian-flag.woff2"],
       "matches": ["*://*.twitter.com/*", "*://*.x.com/*"]
     }
   ]
